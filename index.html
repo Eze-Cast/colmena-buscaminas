@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Colmena: buscaminas en un panal</title>
+    <meta name="description" content="Abre el panal sin despertar a las abejas. Un buscaminas de celdas hexagonales con tres tamaños." />
+    <meta name="theme-color" content="#ffc233" />
+    <meta property="og:title" content="Colmena: buscaminas en un panal" />
+    <meta property="og:description" content="Abre el panal sin despertar a las abejas." />
+    <meta property="og:image" content="https://eze-cast.github.io/colmena-buscaminas/assets/vista.png" />
+    <link rel="icon" href="assets/icono.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <main class="mesa">
+      <section class="lateral">
+        <h1>Colmena</h1>
+        <p class="instruccion">Abre todas las celdas sin tocar una abeja. Cada número dice cuántas hay alrededor.</p>
+
+        <dl class="marcadores">
+          <div>
+            <dt>Abejas</dt>
+            <dd id="abejas">0</dd>
+          </div>
+          <div>
+            <dt>Tiempo</dt>
+            <dd id="tiempo">0:00</dd>
+          </div>
+          <div>
+            <dt>Récord</dt>
+            <dd id="record">Sin marca</dd>
+          </div>
+        </dl>
+
+        <fieldset class="tamanos">
+          <legend>Tamaño del panal</legend>
+          <label><input type="radio" name="tamano" value="chico" checked /><span>Chico</span></label>
+          <label><input type="radio" name="tamano" value="mediano" /><span>Mediano</span></label>
+          <label><input type="radio" name="tamano" value="grande" /><span>Grande</span></label>
+        </fieldset>
+
+        <div class="botones">
+          <button class="boton" id="nuevo" type="button">Panal nuevo</button>
+          <button class="boton boton-marca" id="modo-marca" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4l11 5-11 5" /></svg>
+            Marcar
+          </button>
+        </div>
+
+        <p class="credito">Hecho por <a href="https://www.ezekielcastillo.com.mx/">Ezekiel Castillo</a></p>
+      </section>
+
+      <section class="tablero">
+        <svg id="panal" role="group" aria-label="Panal de juego"></svg>
+        <p class="aviso" id="aviso" role="status"></p>
+      </section>
+    </main>
+
+    <script src="js/panal.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
